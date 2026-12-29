@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { APPS, SITE, assembleStep, hubFiles, localRefs, moveHead } from '../scripts/site.mjs';
 import { changedRepos } from '../scripts/changed.mjs';
@@ -57,4 +57,13 @@ test('the site republishes when an app moved on, and stays quiet when it cannot 
 
 test('every script parses', () => {
   for (const f of ['site', 'assemble', 'changed']) execFileSync('node', ['--check', new URL(`../scripts/${f}.mjs`, import.meta.url).pathname]);
+});
+
+test('the front page: its pictures exist, sized; one name for each app; every icon hidden from screen readers', () => {
+  const html = readFileSync(new URL('../home/index.html', import.meta.url), 'utf8');
+  const shots = [...html.matchAll(/<img class="shot" src="\.\/(img\/[^"]+)" width="640" height="1280"[^>]* alt="([^"]+)"/g)];
+  assert.equal(shots.length, [...html.matchAll(/class="shot"/g)].length);
+  for (const [, file] of shots) assert.ok(existsSync(new URL(`../home/${file}`, import.meta.url)), file);
+  assert.equal((html.match(/<svg/g) || []).length, (html.match(/<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">/g) || []).length);
+  assert.equal((html.match(/<section class="roles"[\s\S]*?<\/section>/)[0].match(/<h3>/g) || []).length, 5);
 });
