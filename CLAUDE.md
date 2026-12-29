@@ -1,6 +1,6 @@
 # CLAUDE.md: bandmaverickpro.com
 
-Last updated: 2026-12-29 (the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
+Last updated: 2026-12-29 (front page redesign from the owner's design fix list; before that the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
 
 ## What this repo is
 The website at **bandmaverickpro.com**: a home page plus the four family apps, all on one address so they can pass charts to each other
@@ -22,6 +22,10 @@ through the browser's own storage. There is no app code here. Each app is built 
 - The old addresses keep working. Saved work doesn't follow by itself: `/app/move.html` ("Move my songs") brings it over.
 - **Front page = `home/index.html`**, the owner's words. It borrows the logo, fonts and icons from `/app/assets/`. The musicians' story is a
   different page, `/app/about.html`, edited in the Band Maverick Pro repo.
+- **Design fix list, checked off:** `docs/DESIGN-FIX-LIST-2026-12-29.md`. The chart apps' shared look: `docs/FAMILY-DESIGN.md` in their repos.
+- **Pictures** (`home/img/`) are real screens, taken by `node scripts/shots.cjs <built site>`. Take them again when an app's look changes. `assemble.mjs` copies all of `home/`.
+- Front page: tools grouped Learn / Chart / Book / Play it on the "sheet of paper"; the marker script is for handwritten notes only (set list, picture captions, app notes).
+  The room finder covers the Las Vegas area only, and the page says so.
 - **Only say what is true today.** The owner's draft said "Start Free Trial" (the app is free, there is no trial to end), that musicians are assigned
   to gigs (not built yet) and that chords come "instantly" (minutes for a song). Bring those words back when they hold.
 - A quotation under a real person's name needs the exact words and a source. Henley's is from *Charlie Rose*, 13 March 2001 (checked in the

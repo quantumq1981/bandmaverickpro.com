@@ -71,7 +71,7 @@ await Promise.all([
   })(),
 ]);
 
-for (const page of ['index.html', '404.html']) cpSync(join(here, 'home', page), join(out, page));
+cpSync(join(here, 'home'), out, { recursive: true }); // the front page, the 404 page and their pictures (home/img)
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
   ['', 'app/about.html', ...Object.values(APPS).map((a) => `${a.path}/`)].map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);
