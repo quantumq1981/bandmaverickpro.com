@@ -2,12 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { APPS, SITE, assembleStep, homePage, hubFiles, localRefs, moveHead } from '../scripts/site.mjs';
+import { APPS, SITE, assembleStep, hubFiles, localRefs, moveHead } from '../scripts/site.mjs';
 import { changedRepos } from '../scripts/changed.mjs';
 
 const HUB = 'https://quantumq1981.github.io/Setlist-Generator-v3.0.1-bandmgtpro';
-const about = `<html><head><link rel="canonical" href="${HUB}/about.html" /><meta property="og:url" content="${HUB}/about.html" />
-<meta property="og:image" content="${HUB}/assets/og-image.jpg" /></head><body><img src="./assets/logo.webp"><a href="./">Open</a><main><p>Words</p></main></body></html>`;
 
 test('only the head addresses move; a script that names the old address is left alone', () => {
   const html = `<link rel="canonical" href="${HUB}/" /><script>const OLD = '${HUB}/';</script>`;
@@ -15,13 +13,16 @@ test('only the head addresses move; a script that names the old address is left 
   assert.throws(() => moveHead('<title>x</title>', HUB, SITE), /never mentions/);
 });
 
-test('the home page is the introduction one level up, with the companion apps inside <main>', () => {
-  const html = homePage(about, '<section id="others"></section>');
+test('the front page: its own address everywhere, a button to the app, and links to the story and the other three apps', () => {
+  const html = readFileSync(new URL('../home/index.html', import.meta.url), 'utf8');
   assert.match(html, new RegExp(`canonical" href="${SITE}/"`));
-  assert.match(html, new RegExp(`og:image" content="${SITE}/app/assets/og-image.jpg"`));
-  assert.match(html, /<img src="\.\/app\/assets\/logo\.webp"><a href="\.\/app\/">/);
-  assert.match(html, /<section id="others"><\/section>\n {2}<\/main>/);
-  assert.throws(() => homePage(about.replace('href="./"', 'href="./x"'), ''), /introduction changed/);
+  assert.doesNotMatch(html, /github\.io/);
+  const links = localRefs(html);
+  for (const to of ['./app/', './app/about.html', './tabs/', './write/', './charts/']) assert.ok(links.includes(to), to);
+  assert.match(html, /href="#features"/);
+  assert.match(html, /id="features"/);
+  // Nothing is for sale and a gig can't have a lineup yet: the page must not say so before it is true.
+  assert.doesNotMatch(html, /free trial|assign musicians/i);
 });
 
 test('Band Maverick Pro ships what its offline worker keeps, the worker and the preview picture', () => {
@@ -41,11 +42,8 @@ test('page references: own files only, not other sites, data, comments or script
   assert.deepEqual(localRefs(html), ['./a.js', 'i.png', '/app/']);
 });
 
-test('the four paths are short and different, and the companions list links to the three others', () => {
-  const paths = Object.values(APPS).map((a) => a.path);
-  assert.deepEqual(paths, ['app', 'tabs', 'write', 'charts']);
-  const links = localRefs(readFileSync(new URL('../home/companions.html', import.meta.url), 'utf8'));
-  assert.deepEqual(links.sort(), ['./charts/', './tabs/', './write/']);
+test('the four paths are short and different', () => {
+  assert.deepEqual(Object.values(APPS).map((a) => a.path), ['app', 'tabs', 'write', 'charts']);
 });
 
 test('the site republishes when an app moved on, and stays quiet when it cannot tell', () => {
