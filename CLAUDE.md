@@ -1,6 +1,6 @@
 # CLAUDE.md: bandmaverickpro.com
 
-Last updated: 2026-12-29 (publishing workflow; before that the site builder).
+Last updated: 2026-12-29 (its own front page; before that the publishing workflow and the site builder).
 
 ## What this repo is
 The website at **bandmaverickpro.com**: a home page plus the four family apps, all on one address so they can pass charts to each other
@@ -8,7 +8,7 @@ through the browser's own storage. There is no app code here. Each app is built 
 
 | Address | App | Repo |
 |---|---|---|
-| `/` | home page: `about.html` from the Band Maverick Pro repo + `home/companions.html` | this one |
+| `/` | front page: `home/index.html` | this one |
 | `/app/` | Band Maverick Pro (the hub: songs, set lists, gigs, Stage Mode) | `Setlist-Generator-v3.0.1-bandmgtpro` |
 | `/tabs/` | Tab Translator Pro | `Tab-Translator-Pro` |
 | `/write/` | Chord Sheet Maker | `chord-sheet-maker` |
@@ -19,9 +19,13 @@ through the browser's own storage. There is no app code here. Each app is built 
   `scripts/site.mjs` must agree; the build stops if an app's contract doesn't.
 - **Never put the domain on an app's repo or on a `quantumq1981.github.io` repo.** The first cuts that app off from the others. The second turns
   every old address into a redirect, and songs are saved in the browser per address, so they would be out of reach.
-- The old addresses keep working. Saved work doesn't follow by itself: a "Move my songs" page is still to be built, and comes before the domain
-  is announced.
-- To change the words on the home page, edit `about.html` in the Band Maverick Pro repo. If its links or `<main>` change shape, the build says so.
+- The old addresses keep working. Saved work doesn't follow by itself: `/app/move.html` ("Move my songs") brings it over.
+- **Front page = `home/index.html`**, the owner's words. It borrows the logo, fonts and icons from `/app/assets/`. The musicians' story is a
+  different page, `/app/about.html`, edited in the Band Maverick Pro repo.
+- **Only say what is true today.** The owner's draft said "Start Free Trial" (the app is free, there is no trial to end), that musicians are assigned
+  to gigs (not built yet) and that chords come "instantly" (minutes for a song). Bring those words back when they hold.
+- A quotation under a real person's name needs the exact words and a source. Henley's is from *Charlie Rose*, 13 March 2001 (checked in the
+  captions, youtube.com/watch?v=v-9JEftRKtU).
 - Only the search and link-preview addresses in `<head>` are rewritten. Never rewrite script text: the contract names the old address on purpose.
 
 ## Build and check

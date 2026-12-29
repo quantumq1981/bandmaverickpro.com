@@ -27,22 +27,6 @@ export function moveHead(html, from, to) {
 
 export const githubAddress = (repo) => `${GITHUB}/${repo}`;
 
-function replaceEvery(text, find, put, atLeast = 1) {
-  const n = text.split(find).length - 1;
-  if (n < atLeast) throw new Error(`The introduction changed: expected ${JSON.stringify(find)} in it`);
-  return text.split(find).join(put);
-}
-
-/** The home page: Band Maverick Pro's introduction (about.html), one level up, with the companion apps added. */
-export function homePage(about, companions, hubRepo = APPS.bandleaderhq.repo) {
-  let html = moveHead(about, `${githubAddress(hubRepo)}/about.html`, `${SITE}/`);
-  html = moveHead(html, githubAddress(hubRepo), `${SITE}/app`);
-  html = replaceEvery(html, './assets/', './app/assets/');
-  html = replaceEvery(html, 'href="./"', 'href="./app/"');
-  html = replaceEvery(html, '</main>', `${companions.trim()}\n  </main>`);
-  return html;
-}
-
 /** Everything Band Maverick Pro serves: the files its offline worker keeps, the worker, and the link-preview picture. */
 export function hubFiles(sw) {
   const ctx = vm.createContext({ self: { addEventListener() {}, location: { origin: '' } }, URL });
