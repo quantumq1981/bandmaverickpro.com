@@ -25,7 +25,7 @@ through the browser's own storage. There is no app code here. Each app is built 
 - **Only say what is true today.** The owner's draft said "Start Free Trial" (the app is free, there is no trial to end), that musicians are assigned
   to gigs (not built yet) and that chords come "instantly" (minutes for a song). Bring those words back when they hold.
 - A quotation under a real person's name needs the exact words and a source. Henley's is from *Charlie Rose*, 13 March 2001 (checked in the
-  captions, youtube.com/watch?v=v-9JEftRKtU).
+  captions, youtube.com/watch?v=v-9JEftRKtU). The owner's summary of the interview stands under it as a summary, never in quotation marks.
 - Only the search and link-preview addresses in `<head>` are rewritten. Never rewrite script text: the contract names the old address on purpose.
 
 ## Build and check
