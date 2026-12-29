@@ -1,6 +1,6 @@
 # CLAUDE.md: bandmaverickpro.com
 
-Last updated: 2026-12-29 (its own front page; before that the publishing workflow and the site builder).
+Last updated: 2026-12-29 (the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
 
 ## What this repo is
 The website at **bandmaverickpro.com**: a home page plus the four family apps, all on one address so they can pass charts to each other
@@ -43,5 +43,7 @@ Whole trip in a real browser on the real host name, from Band Maverick Pro's `to
   the site but don't publish it. An app's merge is therefore on the site within about an hour; run it by hand to have it at once.
 - Needs Settings → Pages → Source: **GitHub Actions** (the owner sets it). The custom domain is set on the same page, not in a `CNAME` file.
 - GitHub turns scheduled runs off after 60 days without activity in this repo; a push or a click on Enable turns them on again.
-- Until the domain is connected the site answers at `quantumq1981.github.io/bandmaverickpro.com/`. That is a preview on the OLD address: it shares
-  storage with the old apps, and links between the apps go to the old paths. Check hand-offs on the domain, or with `hub-e2e.js --site`.
+- **Live at `https://bandmaverickpro.com` since 2026-12-29**, HTTPS enforced. DNS at IONOS: four A records (185.199.108–111.153), `www` CNAME to
+  `quantumq1981.github.io`, no AAAA; MX and TXT are the owner's mail and stay. Don't remove the custom domain on the Pages page: the certificate would have to be issued again.
+- `quantumq1981.github.io/bandmaverickpro.com/` redirects to the domain. Pages may serve a saved copy for about 10 minutes after a change.
+- Session handoff for the whole family: Band Maverick Pro's `CLAUDE.md` §9bu.
