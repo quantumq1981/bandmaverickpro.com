@@ -1,0 +1,21 @@
+    <style>
+      .others { padding-bottom: clamp(3rem, 8vw, 6rem); }
+      .others ul { list-style: none; margin: clamp(1.5rem, 4vw, 2.5rem) 0 0; padding: 0; display: grid; gap: clamp(1.75rem, 4cqw, 3rem); }
+      .others a { font-weight: 700; font-size: 1.375rem; line-height: 1.25; color: var(--orange); display: inline-block; padding-block: .5rem; }
+      .others a:hover { color: var(--white); }
+      .others li p { color: var(--soft); max-width: 34rem; }
+      @container (min-width: 44rem) { .others ul { grid-template-columns: repeat(3, 1fr); } }
+    </style>
+    <section class="others" aria-labelledby="others">
+      <div class="in">
+        <h2 id="others">Three more apps for the charts</h2>
+        <ul>
+          <li><a href="./tabs/">Tab Translator Pro</a>
+            <p>Read chords and tab from a recording, a scanned page, a PDF or a Guitar Pro file.</p></li>
+          <li><a href="./write/">Chord Sheet Maker</a>
+            <p>Write and edit scores and tab, then hear them played.</p></li>
+          <li><a href="./charts/">Chord Sheet Maker Pro</a>
+            <p>Lay out chord charts, change the key and print them.</p></li>
+        </ul>
+      </div>
+    </section>

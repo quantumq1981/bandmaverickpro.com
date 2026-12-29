@@ -1,4 +1,6 @@
-The home of Band Maverick Pro: plan the gig, write the charts and run the set from one place. Free in your browser, online or offline.# Band Maverick Pro
+# Band Maverick Pro
+
+The home of Band Maverick Pro: plan the gig, write the charts and run the set from one place. Free in your browser, online or offline.
 
 Band Maverick Pro helps the person who leads the band: set lists, charts,
 rehearsal notes, gigs and a live stage view, in one place.
