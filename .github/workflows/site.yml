@@ -1,0 +1,72 @@
+# Builds bandmaverickpro.com from the four apps' main branches and publishes it.
+# Runs on a change here, by hand (Actions → Site → Run workflow), and hourly when an app has moved on.
+name: Site
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: site-${{ github.ref }}-${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      build: ${{ github.event_name != 'schedule' || steps.moved.outputs.changed == 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+        if: github.event_name != 'schedule'
+      - id: moved
+        if: github.event_name == 'schedule'
+        run: node scripts/changed.mjs >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: { repository: quantumq1981/Setlist-Generator-v3.0.1-bandmgtpro, ref: main, path: apps/Setlist-Generator-v3.0.1-bandmgtpro, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: quantumq1981/Tab-Translator-Pro, ref: main, path: apps/Tab-Translator-Pro, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: quantumq1981/chord-sheet-maker, ref: main, path: apps/chord-sheet-maker, persist-credentials: false }
+      - uses: actions/checkout@v4
+        with: { repository: quantumq1981/chord-sheet-maker-pro, ref: main, path: apps/chord-sheet-maker-pro, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # Each app's own tests ran before its main branch moved; this only builds them.
+      - name: Install what the builds need
+        run: |
+          npm ci --prefix apps/Tab-Translator-Pro/tests
+          npm ci --prefix apps/chord-sheet-maker
+          npm ci --prefix apps/chord-sheet-maker-pro
+      - run: node scripts/assemble.mjs apps _site
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with: { path: _site }
+
+  publish:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
