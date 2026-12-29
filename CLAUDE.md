@@ -46,4 +46,4 @@ Whole trip in a real browser on the real host name, from Band Maverick Pro's `to
 - **Live at `https://bandmaverickpro.com` since 2026-12-29**, HTTPS enforced. DNS at IONOS: four A records (185.199.108–111.153), `www` CNAME to
   `quantumq1981.github.io`, no AAAA; MX and TXT are the owner's mail and stay. Don't remove the custom domain on the Pages page: the certificate would have to be issued again.
 - `quantumq1981.github.io/bandmaverickpro.com/` redirects to the domain. Pages may serve a saved copy for about 10 minutes after a change.
-- Session handoff for the whole family: Band Maverick Pro's `CLAUDE.md` §9bu.
+- Session handoff for the whole family: Band Maverick Pro's `CLAUDE.md` §0.
