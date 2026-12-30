@@ -50,10 +50,10 @@ server.listen(0, '127.0.0.1', async () => {
   await charts.evaluate(() => scrollTo(0, document.querySelector('.viewSwitch').getBoundingClientRect().top + scrollY - 8));
   await save(charts, 'chord-sheet-maker-pro');
 
-  const write = await ctx.newPage(); // a tab typed as chords
+  const write = await ctx.newPage(); // a tab typed as chords; no section name, AlphaTab prints it over the first chord
   await write.goto(`${url}write/`); await write.click('.places-nav button:has-text("Write")');
   await write.getByRole('button', { name: 'Start from chords' }).click();
-  await write.fill('dialog[open] textarea', '[Verse]\n| Am7 | D7 | Gmaj7 | Cmaj7 |\n| F#m7b5 | B7 | Em | E7 |');
+  await write.fill('dialog[open] textarea', '| Am7 | D7 | Gmaj7 | Cmaj7 |\n| F#m7b5 | B7 | Em | E7 |');
   await write.selectOption('dialog[open] select', { label: await write.locator('dialog[open] select option').filter({ hasText: /rpegg/ }).first().innerText() });
   await write.click('dialog[open] button:has-text("Write 8 bars")');
   await write.waitForTimeout(6000);
