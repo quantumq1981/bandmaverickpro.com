@@ -76,8 +76,8 @@ Checked in a desktop browser at phone, tablet and laptop widths. **Not checked o
 - [x] **The main app (`/app/`) is orange** (2026-12-30), on the same dark surface as Tab Translator Pro.
 - [x] **Chord Sheet Maker Pro's tab view** can be read on the dark theme, and its string lines are darker on the light one (2026-12-30).
 - [x] **Song detail buttons** above Pro's chart have their text in the middle (2026-12-30).
+- [x] **The press kit page and the PDFs** that Band Maverick Pro makes stay blue (owner's decision, 2026-12-30). Do not recolour them.
 
 ## For the owner to decide
-1. The press kit page and the PDFs that Band Maverick Pro makes are still blue: they go out to venues and players.
-2. Chart-text preview in Pro (4.3).
-3. One Library across the apps (3.1).
+1. Chart-text preview in Pro (4.3).
+2. One Library across the apps (3.1).
