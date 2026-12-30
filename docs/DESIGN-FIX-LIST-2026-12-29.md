@@ -27,10 +27,10 @@ Checked in a desktop browser at phone, tablet and laptop widths. **Not checked o
 - [x] **2.3 Marker script** used on purpose: set list, picture captions, app notes.
 - [ ] ◐ **2.3 Shapes**: panel, cards and frames share the radius. The buttons were square-cornered, not pills as the list says; they now have the 12 px corner.
 - [ ] **2.3 White headline test**: optional in the list, not tried. Headlines stay orange.
-- [x] **2.4.1 Logo flash**: the logo is preloaded and its space reserved.
+- [x] **2.4.1 Logo flash**: the logo is now part of the page itself (2026-12-30). Preloading it, the first fix, was not enough on a phone connection.
 - [x] **2.4.2 Links unified**, and "Three more apps" is now three cards with pictures.
 - [x] **2.4.3 Footer** with logo, story, links and the disclaimer.
-- [ ] ◐ **2.4.4 Navigation**: on desktop. On a phone there is no menu; the two hero buttons do that job.
+- [x] **2.4.4 Navigation**: Features, Apps and Start Free at the top at every width; on a phone the bar stays there while scrolling (2026-12-30).
 - [x] **2.5 Desktop checked**: no sideways scrolling at 320, 390, 820 or 1366 px.
 
 ## 3. Across the apps
@@ -77,6 +77,8 @@ Checked in a desktop browser at phone, tablet and laptop widths. **Not checked o
 - [x] **Chord Sheet Maker Pro's tab view** can be read on the dark theme, and its string lines are darker on the light one (2026-12-30).
 - [x] **Song detail buttons** above Pro's chart have their text in the middle (2026-12-30).
 - [x] **The press kit page and the PDFs** that Band Maverick Pro makes stay blue (owner's decision, 2026-12-30). Do not recolour them.
+
+- [x] **Front page pictures can be read on a phone**: close-ups of the drop zone, the tab and the chart, full width (2026-12-30).
 
 ## For the owner to decide
 1. Chart-text preview in Pro (4.3).

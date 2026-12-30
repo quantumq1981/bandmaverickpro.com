@@ -8,7 +8,7 @@ import { spawn } from 'node:child_process';
 import vm from 'node:vm';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APPS, SITE, assembleStep, githubAddress, hubFiles, localRefs, moveHead } from './site.mjs';
+import { APPS, SITE, assembleStep, githubAddress, hubFiles, inlineImage, localRefs, moveHead } from './site.mjs';
 
 const here = join(dirname(fileURLToPath(import.meta.url)), '..');
 const [srcArg, outArg] = process.argv.slice(2);
@@ -72,6 +72,7 @@ await Promise.all([
 ]);
 
 cpSync(join(here, 'home'), out, { recursive: true }); // the front page, the 404 page and their pictures (home/img)
+writeFileSync(join(out, 'index.html'), inlineImage(text(out, 'index.html'), (f) => readFileSync(join(out, f))));
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
   ['', 'app/about.html', ...Object.values(APPS).map((a) => `${a.path}/`)].map((p) => `  <url><loc>${SITE}/${p}</loc></url>`).join('\n')}\n</urlset>\n`);

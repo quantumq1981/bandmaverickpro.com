@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { APPS, SITE, assembleStep, hubFiles, localRefs, moveHead } from '../scripts/site.mjs';
+import { APPS, SITE, assembleStep, hubFiles, inlineImage, localRefs, moveHead } from '../scripts/site.mjs';
 import { changedRepos } from '../scripts/changed.mjs';
 
 const HUB = 'https://quantumq1981.github.io/Setlist-Generator-v3.0.1-bandmgtpro';
@@ -61,9 +61,20 @@ test('every script parses', () => {
 
 test('the front page: its pictures exist, sized; one name for each app; every icon hidden from screen readers', () => {
   const html = readFileSync(new URL('../home/index.html', import.meta.url), 'utf8');
-  const shots = [...html.matchAll(/<img class="shot" src="\.\/(img\/[^"]+)" width="640" height="1280"[^>]* alt="([^"]+)"/g)];
+  const shots = [...html.matchAll(/<img class="shot" src="\.\/(img\/[^"]+-close\.webp)" width="890" height="780"[^>]* alt="[^"]+"/g)];
+  const wide = [...html.matchAll(/<source media="\(min-width: 60rem\)" srcset="\.\/(img\/[^"]+)" width="640" height="1280"/g)];
   assert.equal(shots.length, [...html.matchAll(/class="shot"/g)].length);
-  for (const [, file] of shots) assert.ok(existsSync(new URL(`../home/${file}`, import.meta.url)), file);
+  assert.equal(wide.length, 2);
+  for (const [, file] of [...shots, ...wide]) assert.ok(existsSync(new URL(`../home/${file}`, import.meta.url)), file);
   assert.equal((html.match(/<svg/g) || []).length, (html.match(/<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">/g) || []).length);
   assert.equal((html.match(/<section class="roles"[\s\S]*?<\/section>/)[0].match(/<h3>/g) || []).length, 5);
+});
+
+test('the logo is inside the published page, so it paints with the first words, and is small enough to be there', () => {
+  const home = new URL('../home/', import.meta.url);
+  const page = inlineImage(readFileSync(new URL('index.html', home), 'utf8'), (f) => readFileSync(new URL(f, home)));
+  const [, data] = /<h1><img src="data:image\/webp;base64,([^"]+)" width="768" height="389" alt="Band Maverick Pro"/.exec(page);
+  assert.deepEqual(Buffer.from(data, 'base64'), readFileSync(new URL('img/logo.webp', home)));
+  assert.ok(data.length < 40_000, `${data.length} characters`);
+  assert.throws(() => inlineImage('<img src="a.webp">', () => Buffer.alloc(0)), /found 0/);
 });

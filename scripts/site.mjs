@@ -46,6 +46,14 @@ export function assembleStep(yml, out) {
   return body.join('\n').trimEnd().replace(/(?<![\w-])_site(?![\w-])/g, () => `'${out.replaceAll("'", `'\\''`)}'`);
 }
 
+/** Puts the picture marked `data-inline` inside the page as data: it paints with the first words, not one download later. */
+export function inlineImage(html, read) {
+  let done = 0;
+  const out = html.replace(/<img data-inline src="([^"]+\.webp)"/g, (_, file) => { done++; return `<img src="data:image/webp;base64,${read(file).toString('base64')}"`; });
+  if (done !== 1) throw new Error(`Expected one picture to put inside the page, found ${done}`);
+  return out;
+}
+
 /** Files a page loads or links to on its own site, without ?query and #hash. Inline script text is not markup. */
 export function localRefs(html) {
   const markup = html.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1').replace(/<!--[\s\S]*?-->/g, '');
