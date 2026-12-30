@@ -1,6 +1,6 @@
 # CLAUDE.md: bandmaverickpro.com
 
-Last updated: 2026-12-30 (the three chart apps in the owner's words; before that 2026-12-29: front page redesign from the owner's design fix list; before that the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
+Last updated: 2026-12-30 (the main app is orange too, see the design fix list; before that the three chart apps in the owner's words; before that 2026-12-29: front page redesign from the owner's design fix list; before that the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
 
 ## What this repo is
 The website at **bandmaverickpro.com**: a home page plus the four family apps, all on one address so they can pass charts to each other
