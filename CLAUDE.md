@@ -1,6 +1,6 @@
 # CLAUDE.md: bandmaverickpro.com
 
-Last updated: 2026-12-30 (the main app is orange too, see the design fix list; before that the three chart apps in the owner's words; before that 2026-12-29: front page redesign from the owner's design fix list; before that the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
+Last updated: 2026-12-30 (logo inside the page, close-up pictures and a top bar on phones; before that the main app is orange too, see the design fix list; before that the three chart apps in the owner's words; before that 2026-12-29: front page redesign from the owner's design fix list; before that the domain is live with HTTPS; before that its own front page; before that the publishing workflow and the site builder).
 
 ## What this repo is
 The website at **bandmaverickpro.com**: a home page plus the four family apps, all on one address so they can pass charts to each other
@@ -20,10 +20,15 @@ through the browser's own storage. There is no app code here. Each app is built 
 - **Never put the domain on an app's repo or on a `quantumq1981.github.io` repo.** The first cuts that app off from the others. The second turns
   every old address into a redirect, and songs are saved in the browser per address, so they would be out of reach.
 - The old addresses keep working. Saved work doesn't follow by itself: `/app/move.html` ("Move my songs") brings it over.
-- **Front page = `home/index.html`**, the owner's words. It borrows the logo, fonts and icons from `/app/assets/`. The musicians' story is a
+- **Front page = `home/index.html`**, the owner's words. It borrows the fonts and icons from `/app/assets/`. The musicians' story is a
   different page, `/app/about.html`, edited in the Band Maverick Pro repo.
 - **Design fix list, checked off:** `docs/DESIGN-FIX-LIST-2026-12-29.md`. The chart apps' shared look: `docs/FAMILY-DESIGN.md` in their repos.
-- **Pictures** (`home/img/`) are real screens, taken by `node scripts/shots.cjs <built site>`. Take them again when an app's look changes. `assemble.mjs` copies all of `home/`.
+- **The logo is inside the published page** (`inlineImage` in `site.mjs` fills `<img data-inline>` at build time). Preloading didn't help: the 135 KB file
+  still came 1.6 s after the words on slow 4G (now together). `home/img/logo.webp` (26 KB) is the app's logo laid on black at 768 px, so it only
+  works on a black background; make it again if the logo changes. A test keeps it small.
+- **Top bar** (`.bar`): Features, Apps, Start Free; stays at the top under 960 px, sits beside the logo above that.
+- **Pictures** (`home/img/`) are real screens, taken by `node scripts/shots.cjs <built site>`: a whole screen (desktop hero) and a `-close` one
+  (phone and tablet hero, all app cards), cut so its text can be read at phone width. Take them again when an app's look changes. `assemble.mjs` copies all of `home/`.
 - Front page: tools grouped Learn / Chart / Book / Play it on the "sheet of paper"; the marker script is for handwritten notes only (set list, picture captions, app notes).
   The room finder covers the Las Vegas area only, and the page says so.
 - **The three chart apps** (2026-12-30, the owner's lockup): Tab Translator Pro *reads it*, Chord Sheet Maker *shapes it*, Chord Sheet Maker Pro *runs the show*; "No save. No reopen. Just play."
