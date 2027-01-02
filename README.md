@@ -15,4 +15,14 @@ home page and four apps that work together:
 
 Everything runs in your browser. Your songs stay on your device.
 
+## Build and check
+
+```bash
+npm test                                                        # no install needed
+node scripts/assemble.mjs <folder with the four repos> <outDir>  # builds the whole site
+```
+
+The site is built and published from `.github/workflows/site.yml`: on a push to `main`, by hand, and within about an hour of a change in any of the four apps.
+`CLAUDE.md` has the rules, above all: never put the domain on an app's own repository.
+
 © 2026 ZembaMusicCo. All rights reserved.
